@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex-Archive SEMA FH YARSI</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d2a4a; 
+            --accent: #b89550;  
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--light-bg);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            background: var(--white);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo { font-weight: 800; font-size: 1.4rem; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; list-style: none; margin: 0; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 500; transition: 0.3s; font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .hero {
+            background: linear-gradient(rgba(13, 42, 74, 0.85), rgba(13, 42, 74, 0.85)), 
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=1600') center/cover;
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .section { padding: 60px 8%; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .line { width: 70px; height: 5px; background: var(--accent); margin: 10px auto; }
+
+        /* BERANDA - PROFIL & VIMI */
+        .about-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 5px solid var(--primary);
+        }
+        .vimi-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .vimi-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--accent);
+        }
+
+        /* SIKLUS KM */
+        .flowchart {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .flow-step {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border: 3px solid var(--accent);
+        }
+        .km-example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .example-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* GALLERY - FOTO UTUH */
+        .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .gallery-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .gallery-img { 
+            width: 100%; 
+            height: 400px; 
+            object-fit: contain; 
+            background: #fff; 
+        }
+
+        /* KEPANITIAAN LENGKAP */
+        .accordion-container { max-width: 900px; margin: auto; }
+        .accordion-item { background: white; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ddd; overflow: hidden; }
+        .accordion-header { padding: 18px; background: var(--primary); color: white; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .accordion-content { padding: 0 20px; max-height: 0; overflow: hidden; transition: 0.3s; background: #f9f9f9; }
+        .accordion-content p { padding: 15px 0; font-weight: bold; color: var(--primary); margin: 0; }
+
+        /* KRITIK SARAN */
+        .feedback-form { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .feedback-form input, .feedback-form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; }
+
+        footer { background: var(--primary); color: white; padding: 40px 8%; text-align: center; }
+        .social-icons { margin: 15px 0; display: flex; justify-content: center; gap: 20px; }
+        .social-icons a { color: white; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">LEX-ARCHIVE</a>
+        <ul class="nav-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#siklus">Siklus KM</a></li>
+            <li><a href="#kegiatan">Kegiatan</a></li>
+            <li><a href="#struktur">Kepanitiaan</a></li>
+            <li><a href="#kritik">Kritik & Saran</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>SEMA FH YARSI</h1>
+        <p>Lembaga Eksekutif Mahasiswa Fakultas Hukum Universitas YARSI</p>
+    </header>
+
+    <section class="section" id="beranda">
+        <div class="about-box">
+            <h2 style="color:var(--primary)">Tentang Organisasi</h2>
+            <div class="line"></div>
+            <p style="max-width: 800px; margin: 20px auto; line-height: 1.8;">
+                <strong>SEMA FH Universitas YARSI</strong> adalah lembaga eksekutif tertinggi di tingkat fakultas yang mengelola aspirasi, advokasi, dan kegiatan mahasiswa hukum. Berfokus pada pengembangan pengetahuan hukum, kreativitas, dan keterampilan profesional bagi seluruh mahasiswa FH Universitas YARSI.
+            </p>
+        </div>
+
+        <div class="vimi-container">
+            <div class="vimi-card">
+                <h2 style="text-align: center; color: var(--primary);">VISI</h2>
+                <p style="text-align: center; font-style: italic;">"Mewujudkan lembaga mahasiswa yang inklusif dan interaktif agar mampu menjadi wadah untuk berkembang dan bersinergi bagi seluruh mahasiswa Fakultas Hukum Universitas YARSI"</p>
+            </div>
+            <div class="vimi-card">
+                <h2 style="text-align: center; color: var(--primary);">MISI</h2>
+                <ul style="font-size: 0.85rem; line-height: 1.8;">
+                    <li>Mewadahi aspirasi dan kepentingan mahasiswa</li>
+                    <li>Mengembangkan potensi kepemimpinan dan profesionalisme mahasiswa</li>
+                    <li>Berkontribusi dalam peningkatan kualitas pendidikan hukum</li>
+                    <li>Membangun kerja sama dengan pemangku kepentingan bidang hukum</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="siklus">
+        <div class="section-title">
+            <h2>Siklus Knowledge Management</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="flowchart">
+            <div class="flow-step">BUILT</div>
+            <i class="fas fa-arrow-right" style="color:var(--primary)"></i>
+            <div class="flow-step">HOLDING</div>
+            <i class="fas fa-arrow-right" style="color:var(--primary)"></i>
+            <div class="flow-step">POOL</div>
+            <i class="fas fa-arrow-right" style="color:var(--primary)"></i>
+            <div class="flow-step">USE</div>
+        </div>
+
+        <div class="km-example-grid">
+            <div class="example-card">
+                <strong style="color:var(--accent)">Built Knowledge</strong>
+                <p>Pengumpulan materi & notulensi. Contoh: Notulensi rapat langsung dikirim oleh Kesekretariatan.</p>
+            </div>
+            <div class="example-card">
+                <strong style="color:var(--accent)">Holding Knowledge</strong>
+                <p>Penyimpanan database. Contoh: Pengarsipan seluruh file departemen di Google Drive SEMA FH.</p>
+            </div>
+            <div class="example-card">
+                <strong style="color:var(--accent)">Pool Knowledge</strong>
+                <p>Media berbagi akses. Contoh: Database Google Drive yang diakses massive untuk rujukan kajian hukum.</p>
+            </div>
+            <div class="example-card">
+                <strong style="color:var(--accent)">Use Knowledge</strong>
+                <p>Inovasi berkelanjutan. Contoh: Pengurus baru menggunakan data lama untuk rujukan program kerja baru.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="kegiatan" style="background: #eef1f3;">
+        <div class="section-title">
+            <h2>Dokumentasi Kegiatan</h2>
+            <div class="line"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="law.png" class="gallery-img" onerror="this.src='law.jpg'">
+                <div style="padding: 20px;"><h3>Yarsi Law Competition</h3><p>Kompetisi hukum berskala nasional.</p></div>
+            </div>
+            <div class="gallery-card">
+                <img src="bola.png" class="gallery-img" onerror="this.src='bola.jpg'">
+                <div style="padding: 20px;"><h3>Olahraga Bulanan</h3><p>Program kebugaran dan solidaritas anggota.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="struktur">
+        <div class="section-title">
+            <h2>Struktur Kepanitiaan</h2>
+            <div class="line"></div>
+        </div>
+        <div class="accordion-container">
+            <div class="accordion-item"><div class="accordion-header">Ketua Umum <i class="fas fa-plus"></i></div><div class="accordion-content"><p>Khofifah Nur Ambiya</p></div></div>
+            <div class="accordion-item"><div class="accordion-header">Departemen Internal <i class="fas fa-plus"></i></div><div class="accordion-content"><p>Khaela Zikra</p></div></div>
+            <div class="accordion-item"><div class="accordion-header">Departemen Keuangan <i class="fas fa-plus"></i></div><div class="accordion-content"><p>Ameliah</p></div></div>
+            <div class="accordion-item"><div class="accordion-header">Departemen Kesekretariatan <i class="fas fa-plus"></i></div><div class="accordion-content"><p>Muthiah Aurrelia</p></div></div>
+            <div class="accordion-item"><div class="accordion-header">Departemen Eksternal <i class="fas fa-plus"></i></div><div class="accordion-content"><p>Farhan Natsir</p></div></div>
+            <div class="accordion-item"><div class="accordion-header">Departemen Pendidikan <i class="fas fa-plus"></i></div><div class="accordion-content"><p>Oktavianisa Nuraini</p></div></div>
+            <div class="accordion-item"><div class="accordion-header">Departemen Advokasi <i class="fas fa-plus"></i></div><div class="accordion-content"><p>Adara Aulia</p></div></div>
+            <div class="accordion-item"><div class="accordion-header">Departemen Kominfo <i class="fas fa-plus"></i></div><div class="accordion-content"><p>Marsya Niswah</p></div></div>
+        </div>
+    </section>
+
+    <section class="section" id="kritik">
+        <div class="section-title">
+            <h2>Kritik & Saran</h2>
+            <div class="line"></div>
+        </div>
+        <div class="feedback-form">
+            <input type="text" placeholder="Nama Lengkap">
+            <textarea rows="4" placeholder="Saran Anda untuk SEMA FH YARSI..."></textarea>
+            <button class="btn-submit">Kirim Aspirasi</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p>&copy; 2024 SEMA FH UNIVERSITAS YARSI - Lex-Archive</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('i');
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
